@@ -1,0 +1,315 @@
+/* Variables de colores (Sus favoritos) */
+:root {
+    --bg-black: #0f0f11;
+    --card-black: #1a1a1d;
+    --pink-accent: #ff77a9;
+    --purple-accent: #9d4edd;
+    --text-light: #f5f5f5;
+    --text-muted: #b3b3b3;
+}
+
+/* Reseteo básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* Cabecera (Hero Section) con Flexbox */
+.hero {
+    background: linear-gradient(135deg, rgba(157, 78, 221, 0.2) 0%, rgba(255, 119, 169, 0.2) 100%);
+    padding: 4rem 2rem;
+    text-align: center;
+    border-bottom: 2px solid var(--purple-accent);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: var(--pink-accent);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(255, 119, 169, 0.3);
+}
+
+.hero .subtitle {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.hero .anniversary {
+    display: inline-block;
+    background-color: var(--purple-accent);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.4);
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+/* Sección de perfil con Flexbox */
+.profile-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 4rem;
+    background-color: var(--card-black);
+    padding: 2rem;
+    border-radius: 15px;
+    border-left: 4px solid var(--pink-accent);
+}
+
+.main-image {
+    flex: 1;
+    min-width: 250px;
+    height: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.profile-info {
+    flex: 2;
+    min-width: 300px;
+}
+
+.profile-info h2 {
+    color: var(--purple-accent);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Estilos para los marcadores de imágenes */
+.image-placeholder {
+    background-color: #2a2a2e;
+    border: 2px dashed var(--pink-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: var(--pink-accent);
+    text-align: center;
+    padding: 1rem;
+}
+
+.image-placeholder img,
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    opacity: 0; /* Se hace invisible hasta que pones una imagen real */
+}
+
+/* Cuando agregues un src válido, puedes quitar la opacidad o la clase, 
+   pero por defecto si el src está vacío no tapará el texto */
+.image-placeholder img[src]:not([src=""]),
+.card-image img[src]:not([src=""]) {
+    opacity: 1;
+}
+
+.image-placeholder span,
+.card-image span {
+    z-index: 0;
+    font-size: 0.9rem;
+}
+
+/* Sección de Favoritos con CSS Grid */
+.section-title {
+    text-align: center;
+    color: var(--pink-accent);
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* Tarjetas individuales */
+.card {
+    background-color: var(--card-black);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-bottom: 3px solid var(--purple-accent);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(157, 78, 221, 0.2);
+}
+
+.card-image {
+    height: 200px;
+    background-color: #2a2a2e;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: var(--purple-accent);
+    text-align: center;
+    padding: 1rem;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h3 {
+    color: var(--pink-accent);
+    margin-bottom: 0.5rem;
+}
+
+.card-content p {
+    color: var(--text-muted);
+}
+
+/* Pie de página */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--card-black);
+    color: var(--text-muted);
+    border-top: 1px solid #333;
+    margin-top: 2rem;
+}
+
+/* --- Sección de Dedicatoria Romántica (Layout Original Restaurado) --- */
+.love-letter-section {
+    display: flex;
+    flex-wrap: wrap; /* Permite colapsar en móviles */
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 5rem;
+    background: linear-gradient(145deg, #16161a 0%, #1a1a1d 100%);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 119, 169, 0.15), inset 0 0 20px rgba(157, 78, 221, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de borde brillante superior */
+.love-letter-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pink-accent), var(--purple-accent));
+}
+
+.love-content {
+    flex: 3; /* Toma más espacio que la columna de fotos */
+    min-width: 300px;
+}
+
+/* Título y Anillo alineados */
+.title-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 1.5rem;
+    flex-wrap: nowrap;
+}
+
+.romantic-title {
+    font-size: 2.3rem;
+    color: var(--pink-accent);
+    margin-bottom: 0;
+    font-weight: 300;
+    white-space: nowrap;
+}
+
+.ring-icon {
+    font-size: 2.5rem;
+}
+
+.letter-body p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #e0e0e0;
+    margin-bottom: 1.2rem;
+    text-align: justify;
+}
+
+.letter-body p strong {
+    color: var(--purple-accent);
+}
+
+/* Columna de Imágenes a la derecha */
+.love-image-column {
+    flex: 2; /* Espacio para las fotos */
+    min-width: 280px;
+    display: flex;
+    flex-direction: column; /* Apiladas verticalmente */
+    align-items: center;
+    gap: 20px; /* Espacio entre fotos */
+}
+
+/* Estilo común para las 3 fotos */
+.love-image {
+    width: 250px; /* Ajustado para apilar verticalmente */
+    height: 190px; /* Formato más apaisado para que quepan 3 */
+    border-radius: 12px;
+    border: 2px dashed var(--purple-accent);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    transition: transform 0.4s ease, border-color 0.3s ease, z-index 0s;
+    background-color: #2a2a2e; /* Fondo por defecto */
+}
+
+/* --- Inclinaciones específicas --- */
+.love-image.tilted-up {
+    transform: rotate(3deg) translateX(10px);
+}
+
+.love-image.tilted-mid {
+    transform: rotate(-3deg) translateX(-10px);
+}
+
+.love-image.tilted-down {
+    transform: rotate(2deg) translateX(5px);
+}
+
+/* Efecto Hover: se enderezan, agrandan y brillan */
+.love-image:hover {
+    transform: rotate(0deg) scale(1.1);
+    border-color: var(--pink-accent);
+    border-style: solid;
+    z-index: 10; /* Se pone al frente */
+}
+
+/* Ajuste Responsivo */
+@media (max-width: 768px) {
+    .romantic-title {
+        font-size: 1.8rem;
+        white-space: normal;
+    }
+    
+    .love-image-column {
+        margin-top: 2rem;
+        width: 100%;
+    }
+}
